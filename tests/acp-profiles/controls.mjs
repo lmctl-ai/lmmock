@@ -5,7 +5,7 @@ import path from 'node:path';
 import {spawnSync} from 'node:child_process';
 const root=process.cwd(),tmp=fs.mkdtempSync(path.join(os.tmpdir(),'acp-profile-controls-'));
 const source=fs.readFileSync('fixtures/acp/handler.lms','utf8');
-function compiler(){for(const dir of process.env.PATH.split(path.delimiter)){const p=path.resolve(dir,'../@lmctl-ai/lmctl/bin/lmscript');if(fs.existsSync(p))return p;}throw Error('private npm compiler required');}
+function compiler(){if(process.env.LMMOCK_LMCTL_PACKAGE)return path.join(process.env.LMMOCK_LMCTL_PACKAGE,'bin/lmscript');for(const dir of process.env.PATH.split(path.delimiter)){const p=path.resolve(dir,'../@lmctl-ai/lmctl/bin/lmscript');if(fs.existsSync(p))return p;}throw Error('private npm compiler required');}
 const cases=[
  ['wrong-auth', 'text(cfg(),"fault")=="auth"','false',['copilot-auth','kimi-auth','opencode-auth','hermes-auth','miniplayer-auth','gemini-auth']],
  ['reverse-chunks','update(x,events.at(i))','update(x,events.at(events.len()-1-i))',['miniplayer-success']],

@@ -17,8 +17,9 @@ const home = fs.mkdtempSync(path.join(os.tmpdir(), `lmmock-${dialect}-lmctl-`));
 const quote = s => "'" + s.replaceAll("'", "'\\''") + "'";
 
 function runLmscript(script, env, cwd) {
-  return spawnSync('bash', ['-c', '"$LMSCRIPT_BIN"  "$1"', 'run', script], {
-    env: { ...env, LMSCRIPT_BIN: process.env.LMSCRIPT_BIN || 'lmscript' },
+  // lm_agent exists only in the pinned published adapter, not in the newer compiler.
+  return spawnSync(process.execPath, [path.join(process.env.LMMOCK_LMCTL_PACKAGE, 'bin/lmscript'), script], {
+    env,
     cwd,
     encoding: 'utf8'
   });

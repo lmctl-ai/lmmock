@@ -16,7 +16,7 @@ try{
  const script=path.join(dir,'run.lms');fs.writeFileSync(script,`r=lm_prompt(${JSON.stringify('team.lmctl')},"Worker","ping");println(json_stringify(r));\n`);
  const env=Object.fromEntries(Object.entries(process.env).filter(([k])=>!/^LMCTL_|^LMBEE_|^XDG_|^MINIPLAYER|TOKEN|API_KEY|SECRET|PASSWORD|AUTHORIZATION/.test(k)));
  Object.assign(env,{HOME:dir,USERPROFILE:dir,LMCTL_HOME:path.join(dir,'profile'),LMCTL_DB:path.join(dir,'state.db'),XDG_CACHE_HOME:path.join(dir,'cache'),XDG_DATA_HOME:path.join(dir,'data'),XDG_CONFIG_HOME:path.join(dir,'config'),LMCTL_NO_UPDATE_NOTIFIER:'1',NODE_NO_WARNINGS:'1',PATH:bin+':'+process.env.PATH,LMMOCK_ACP_CASE_DIR:dir,LMMOCK_TEST_BINARY:path.join(root,'build/lmmock'),LMMOCK_ACP_BYTECODE:path.join(root,'build/acp-profiles.lmcode')});
- const compiler=process.env.PATH.split(path.delimiter).map(d=>path.resolve(d,'../@lmctl-ai/lmctl/bin/lmscript')).find(fs.existsSync);assert.ok(compiler);
+ const compiler=process.env.LMMOCK_LMCTL_PACKAGE?path.join(process.env.LMMOCK_LMCTL_PACKAGE,'bin/lmscript'):process.env.PATH.split(path.delimiter).map(d=>path.resolve(d,'../@lmctl-ai/lmctl/bin/lmscript')).find(fs.existsSync);assert.ok(compiler);
  let cancelled=false,stdout='',stderr='';
  watcher=fs.watch(dir,()=>{
   const file=path.join(dir,'trace.jsonl');if(!fs.existsSync(file)||cancelled||!child)return;

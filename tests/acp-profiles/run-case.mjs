@@ -13,6 +13,7 @@ export const binary=path.resolve(process.env.LMMOCK_TEST_BINARY||path.join(root,
 const bytecode=path.resolve(process.env.LMMOCK_ACP_BYTECODE||path.join(root,'build/acp-profiles.lmcode'));
 function compiler(){
  if(process.env.LMMOCK_LMSCRIPT_JS)return path.resolve(process.env.LMMOCK_LMSCRIPT_JS);
+ if(process.env.LMMOCK_LMCTL_PACKAGE)return path.join(process.env.LMMOCK_LMCTL_PACKAGE,'bin/lmscript');
  for(const dir of process.env.PATH.split(path.delimiter)){const file=path.resolve(dir,'../@lmctl-ai/lmctl/bin/lmscript');if(fs.existsSync(file))return file;}
  throw Error('Put a private published npm lmctl install on PATH or set LMMOCK_LMSCRIPT_JS');
 }
