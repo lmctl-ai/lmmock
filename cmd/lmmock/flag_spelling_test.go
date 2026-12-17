@@ -18,6 +18,8 @@ func TestRetiredHostModesRefuseBeforeInput(t *testing.T) {
 		{old + "-schema", "--json"},
 		{"serve", old, missing, "--audit-log", audit},
 		{"exec", old, missing, "--audit-log", audit, "--", "must-not-run"},
+		{"serve", "--script", missing, "--audit-log", audit},
+		{"exec", "--script", missing, "--audit-log", audit, "--", "must-not-run"},
 	}
 	for _, args := range cases {
 		if code := run(args); code != 2 {
