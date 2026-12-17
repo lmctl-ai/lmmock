@@ -21,7 +21,7 @@ wire tests and byte-level mutation controls. Captured .lmcode files are internal
 build artifacts, not a new stable public compiler format. Do not expose the
 capture host to untrusted source; bytecode is trusted host code.
 
-Existing workflow compiler pins are 0.2.454; test.sh uses LMSCRIPT_BIN when set.
+Existing workflow compiler pins are 0.2.482; test.sh uses LMSCRIPT_BIN when set.
 Published client tests also require the corresponding npm .bin directory on PATH
 and LMCTL_PACKAGE_ROOT pointing to its package. npm ci --prefix tests/vercel is
 required for real Vercel SDK client tests. No API keys are required.

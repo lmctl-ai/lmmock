@@ -5,8 +5,7 @@ The Go flag declaration itself is named lmcode, so neither single- nor double-
 dash retired execution options survive. No new signature-discovery command was
 invented: the existing surface is preserved. See invocation-protocol.md for the result envelope and private program-file lifecycle.
 
-Actual parser tests prove retired schema/serve/exec modes refuse before input or
-audit effects, exact new schema bytes, and the new input-failure route. Exec's
+Actual parser tests (`TestRetiredHostModesRefuseBeforeInput` in `cmd/lmmock/flag_spelling_test.go`) prove retired schema/serve/exec modes (`--dsl`, `--dsl-schema`, and `--script`, which previously invoked `lmscript --no-preflight` and was retired in `f46802b` / `v0.1.96`) refuse before input or audit effects, exact new schema bytes, and the new input-failure route. Exec's
 negative control supplies a child command so unrelated missing-command usage
 cannot hide an accepted old flag. Every control fails with the original main.go
 through Go's source overlay and passes after. The full normal gate passes all Go,
