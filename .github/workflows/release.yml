@@ -1,9 +1,7 @@
 name: Build, test and publish
 on:
   push:
-    branches: [main]
-    tags: ['v*']
-  pull_request:
+    tags: ["v*"]
   workflow_dispatch:
     inputs:
       release_tag:
