@@ -1,6 +1,9 @@
 name: Stdio published client integration
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+  pull_request:
 permissions:
   contents: read
 jobs:

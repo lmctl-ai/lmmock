@@ -1,6 +1,9 @@
 name: Stream-json published provider clients
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+  pull_request:
 permissions:
   contents: read
 concurrency:

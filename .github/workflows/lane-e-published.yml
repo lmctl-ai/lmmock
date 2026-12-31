@@ -1,6 +1,9 @@
 name: Print and sidecar published adapters
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+  pull_request:
 permissions:
   contents: read
 jobs:
